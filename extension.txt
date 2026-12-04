@@ -1,0 +1,10 @@
+Describe your extension(s) here before implementing them.
+My extension, Generative Skies, adds three new procedural drawings to the Animator app's starting library in examples.gleam: Fireworks, Dragon Curve, and Kaleidoscope. Unlike the existing fan, square_spiral, string_art, and tree examples, which are fixed deterministic patterns, these drawings generate their structure with recursion and randomness at evaluation time, turning the Animator from a player of hand-written patterns into a small generative art system.
+
+Fireworks launches a sequence of timed bursts whose centers and sizes use the random builtin, so the show is different each time it runs. Each burst is a set of lines radiating from a single center point, all sharing the same start and end times so they appear to explode at once, and successive bursts are timed to explode one after another. The shape slider controls how many bursts appear in the show.
+
+Dragon Curve builds a folding fractal recursively. The shape slider controls the number of folding iterations, and therefore the detail and complexity of the final curve, which is drawn segment by segment so the viewer can watch the fractal unfold over time.
+
+Kaleidoscope generates a single branching motif and mirrors it across both the horizontal and vertical axes in the drawing code itself, producing a symmetric mandala. The shape slider controls the density and repetition of the motif.
+
+Together, these three drawings explore three different generative techniques, randomness, recursive folding, and symmetry, while all existing drawings, language features, and application functionality continue to work unchanged.
