@@ -24,9 +24,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Gleam
-        uses: goto-bus-stop/setup-gleam@v2
-        with:
-          gleam-version: "1.14.0"
+        run: |
+          curl -fsSL "https://github.com/gleam-lang/gleam/releases/download/v1.14.0/gleam-v1.14.0-linux-amd64.tar.gz" -o gleam.tar.gz
+          tar -xzf gleam.tar.gz
+          chmod +x gleam
+          echo "$PWD" >> "$GITHUB_PATH"
 
       - name: Build and publish static site
         run: |
